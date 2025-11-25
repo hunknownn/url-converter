@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: url-converter
+
+  # PostgreSQL 데이터소스 설정
+  datasource:
+    url: jdbc:postgresql://localhost:5433/urlconverter
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+  # AI 설정
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768  # multilingual-e5-base embedding dimension
+
+# 로깅 설정
+logging:
+  level:
+    root: INFO
+    com.example.urlconverter: DEBUG
+    org.springframework.ai: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# 애플리케이션 설정
+app:
+  firecrawl:
+    api-key: ${FIRECRAWL_API_KEY:}
+    api-url: https://api.firecrawl.dev/v1
+  embedding:
+    service-url: ${EMBEDDING_SERVICE_URL:http://localhost:8000}
+  storage:
+    raw-data-path: ${HOME}/workspace/url-converter/data/raw

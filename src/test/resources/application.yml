@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: url-converter-test
+
+  # H2 인메모리 데이터베이스 (테스트용)
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+  # AI 설정 (테스트용 - 실제 API 호출 안함)
+  ai:
+    openai:
+      api-key: test-api-key
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+
+# 로깅 설정
+logging:
+  level:
+    root: WARN
+    com.example.urlconverter: INFO
+
+# 애플리케이션 설정
+app:
+  firecrawl:
+    api-key: test-firecrawl-key
+    api-url: http://localhost:8080/mock
+  storage:
+    raw-data-path: /tmp/url-converter-test/data/raw
